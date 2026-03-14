@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aioliki Odos | Premium Dining</title>
+    <meta name="description" content="Aioliki Odos - A premium black and white dining experience.">
+    <!-- Google Fonts: Playfair Display for headings, Inter for body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">Aioliki Odos</a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content fade-in-up">
+            <h1 class="hero-title">Aioliki Odos</h1>
+            <p class="hero-subtitle">Muted Tones, Loud Flavors.</p>
+            <a href="#menu" class="btn-primary">View Menu</a>
+        </div>
+    </header>
+
+    <section id="about" class="section about-section">
+        <div class="container text-center reveal">
+            <h2 class="section-title">A Symphony in Monochrome</h2>
+            <p class="section-text">
+                Welcome to Aioliki Odos, where culinary excellence meets minimalist design. 
+                We believe that stripping away visual noise allows the true essence of our ingredients to shine. 
+                Experience a curated selection of dishes in an atmosphere of refined elegance.
+            </p>
+        </div>
+    </section>
+
+    <section id="menu" class="section menu-section">
+        <div class="container reveal">
+            <h2 class="section-title text-center">Our Offerings</h2>
+            
+            <div class="menu-grid">
+                <!-- Starters -->
+                <div class="menu-category">
+                    <h3 class="category-title">Starters</h3>
+                    <div class="menu-item">
+                        <div class="item-header">
+                            <h4 class="item-name">Black Truffle Arancini</h4>
+                            <span class="item-price">€14</span>
+                        </div>
+                        <p class="item-desc">Crispy risotto balls, wild mushrooms, aged parmesan.</p>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-header">
+                            <h4 class="item-name">Charcoal Grilled Octopus</h4>
+                            <span class="item-price">€22</span>
+                        </div>
+                        <p class="item-desc">Fava puree, capers, lemon olive oil emulsion.</p>
+                    </div>
+                </div>
+
+                <!-- Mains -->
+                <div class="menu-category">
+                    <h3 class="category-title">Mains</h3>
+                    <div class="menu-item">
+                        <div class="item-header">
+                            <h4 class="item-name">Squid Ink Linguine</h4>
+                            <span class="item-price">€28</span>
+                        </div>
+                        <p class="item-desc">Fresh seafood, cherry tomatoes, garlic, white wine sauce.</p>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-header">
+                            <h4 class="item-name">Dry-Aged Ribeye</h4>
+                            <span class="item-price">€45</span>
+                        </div>
+                        <p class="item-desc">Charred broccolini, bone marrow butter, sea salt.</p>
+                    </div>
+                </div>
+                
+                <!-- Desserts -->
+                <div class="menu-category">
+                    <h3 class="category-title">Desserts</h3>
+                    <div class="menu-item">
+                        <div class="item-header">
+                            <h4 class="item-name">Dark Chocolate Tart</h4>
+                            <span class="item-price">€12</span>
+                        </div>
+                        <p class="item-desc">70% Valrhona chocolate, sea salt flakes, vanilla bean ice cream.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact" class="footer section">
+        <div class="container text-center reveal">
+            <h2 class="logo footer-logo">Aioliki Odos</h2>
+            <p class="footer-text">123 Cinematic Street, Athens, Greece</p>
+            <p class="footer-text">Reservations: +30 210 1234567 | info@aiolikiodos.gr</p>
+            <div class="footer-socials">
+                <a href="#">Instagram</a>
+                <a href="#">Facebook</a>
+            </div>
+            <p class="copyright">&copy; 2026 Aioliki Odos. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Simple scroll reveal animation observer
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(element => {
+            observer.observe(element);
+        });
+
+        // Sticky Navbar
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>
